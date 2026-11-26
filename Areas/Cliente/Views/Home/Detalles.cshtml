@@ -1,0 +1,50 @@
+@model TiendaWeb.Models.Cerveza
+
+@{
+    ViewData["Title"] = "Detalles";
+}
+
+<h1>Detalles</h1>
+
+<div>
+    <h4>Cerveza</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.nombre)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.nombre)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Alcohol)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Alcohol)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Estilo)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Estilo.nombre)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Precio)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Precio)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.UrlImagen)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.UrlImagen))
+            {
+                <img src="@Model.UrlImagen" width="50%" alt="@Model.nombre" />
+            }
+        </dd>https://localhost:7038/imagenes/cervezas/6099c104-dfa6-48b4-ab46-f01e1feafc39.webp
+    </dl>
+</div>
+<div>
+    <a asp-action="Index">Volver a la lista</a>
+</div>
